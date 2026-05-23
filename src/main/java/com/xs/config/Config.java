@@ -18,7 +18,7 @@ public class Config {
     private static final String DEFAULT_TENANT = "default_tenant";
     private static final String DEFAULT_DATABASE = "default_database";
 
-    @Value("${spring.ai.chroma.client.host:http://localhost}")
+    @Value("${spring.ai.chroma.client.host:http://101.35.253.108}")
     private String chromaHost;
 
     @Value("${spring.ai.chroma.client.port:8000}")
@@ -44,7 +44,7 @@ public class Config {
                 .collectionName(collectionName)
                 .tenantName(DEFAULT_TENANT)
                 .databaseName(DEFAULT_DATABASE)
-                .initializeSchema(true).build();
+                .initializeSchema(true).initializeImmediately(true).build();
     }
 
     @Bean
